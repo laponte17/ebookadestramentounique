@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Adestramento | Unique Vida Pet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Âmbar Suave e Zinco (bg-amber-50, text-zinc-800, accent-amber-600) -->
+    <!-- Application Structure Plan: Adotei uma estrutura de SPA com navegação por abas (implementada com botões JS). O layout consiste em um cabeçalho fixo, uma barra de navegação horizontal com os comandos ('Início', 'Sentar', 'Ficar', 'Vir', 'Deitar', 'Passeio', 'Conclusão'), e uma área de conteúdo principal. Clicar em um botão de navegação oculta todas as seções de conteúdo e exibe apenas a seção relevante. Esta estrutura foi escolhida porque o adestramento é uma atividade focada em tarefas; um usuário provavelmente quer acessar 'Sentar' *ou* 'Ficar', não ler tudo de uma vez. Este design task-oriented é mais rápido e limpo para o usuário do que um longo scroll, facilitando o acesso imediato à informação desejada. -->
+    <!-- Visualization & Content Choices: 1. Informação (Regras de Ouro): Objetivo: Informar. Método: Lista HTML e um Gráfico de Rótulo (Donut Chart) com Chart.js. Interação: Tooltips no gráfico. Justificativa: O gráfico visualiza os pilares do método (Timing, Duração, Reforço), tornando a introdução mais 'aplicativo' e menos 'texto'. 2. Informação (Passos dos Comandos - ex: Sentar): Objetivo: Organizar/Instruir. Método: Cartões em grid responsivo (HTML/CSS/Tailwind). Cada cartão representa um passo (Título, Instrução, Ícone Unicode 🐾). Interação: N/A (leitura estática). Justificativa: Transforma a tabela do PDF em um layout de 'passo a passo' visualmente mais limpo e moderno, fácil de consumir em dispositivos móveis. 3. Navegação: Objetivo: Organizar. Método: Botões de navegação HTML/Tailwind. Interação: Click (JS). Justificativa: Permite ao usuário pular diretamente para a tarefa de adestramento desejada, o que é o núcleo da usabilidade deste app. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-btn {
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .nav-active {
+            border-color: #D97706;
+            color: #D97706;
+            font-weight: 600;
+        }
+        .content-section {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-zinc-800 leading-relaxed">
+
+    <header class="bg-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-5 text-center">
+            <h1 class="text-3xl font-bold text-amber-700">Guia de Adestramento Básico</h1>
+            <p class="text-lg text-zinc-600">Unique Vida Pet</p>
+        </div>
+    </header>
+
+    <nav class="bg-white sticky top-0 z-10 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 md:gap-x-8 py-3">
+                <button class="nav-btn py-2 px-2 sm:px-3 text-sm sm:text-base text-zinc-600 hover:text-amber-600" data-target="content-inicio">Início</button>
+                <button class="nav-btn py-2 px-2 sm:px-3 text-sm sm:text-base text-zinc-600 hover:text-amber-600" data-target="content-sentar">Sentar</button>
+                <button class="nav-btn py-2 px-2 sm:px-3 text-sm sm:text-base text-zinc-600 hover:text-amber-600" data-target="content-ficar">Ficar</button>
+                <button class="nav-btn py-2 px-2 sm:px-3 text-sm sm:text-base text-zinc-600 hover:text-amber-600" data-target="content-vir">Vir (Aqui)</button>
+                <button class="nav-btn py-2 px-2 sm:px-3 text-sm sm:text-base text-zinc-600 hover:text-amber-600" data-target="content-deitar">Deitar</button>
+                <button class="nav-btn py-2 px-2 sm:px-3 text-sm sm:text-base text-zinc-600 hover:text-amber-600" data-target="content-passeio">Passeio</button>
+                <button class="nav-btn py-2 px-2 sm:px-3 text-sm sm:text-base text-zinc-600 hover:text-amber-600" data-target="content-conclusao">Conclusão</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-4 sm:p-8">
+
+        <section id="content-inicio" class="content-section">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg border-t-4 border-amber-600">
+                <h2 class="text-3xl font-bold text-amber-700 mb-4">🐶 Adestramento é Vínculo, Não Força</h2>
+                <p class="text-lg text-zinc-700 mb-6">
+                    Bem-vindo ao guia interativo da Unique Vida Pet! Esta aplicação foi desenhada para ajudá-lo a construir uma comunicação clara e um relacionamento de confiança com seu pet. Nesta seção inicial, exploramos os pilares do nosso método: o **Adestramento Positivo**. Vamos focar em como usar recompensas, o tempo correto e a duração ideal das sessões para garantir um treinamento divertido e eficaz.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-zinc-800 mb-4">Regras de Ouro do Adestramento</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="text-amber-600 text-2xl pt-1">🥇</span>
+                                <div>
+                                    <h4 class="font-semibold text-lg">1. Recompensa Sempre</h4>
+                                    <p class="text-zinc-600">Use petiscos, brinquedos ou elogios animados. Nunca use punição (gritos, puxões na guia, ou bater).</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-amber-600 text-2xl pt-1">⏱️</span>
+                                <div>
+                                    <h4 class="font-semibold text-lg">2. Regra dos 3 Segundos</h4>
+                                    <p class="text-zinc-600">O elogio e a recompensa devem vir no máximo 3 segundos após a ação correta. O *timing* é tudo!</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-amber-600 text-2xl pt-1">⏳</span>
+                                <div>
+                                    <h4 class="font-semibold text-lg">3. Sessões Curtas</h4>
+                                    <p class="text-zinc-600">Treine por apenas 5 a 10 minutos, 2 ou 3 vezes ao dia. Mantenha o treinamento divertido.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="chart-container w-full max-w-sm mx-auto h-72 md:h-80 max-h-80 relative">
+                        <canvas id="regrasChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-sentar" class="content-section hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg border-t-4 border-amber-600">
+                <h2 class="text-3xl font-bold text-amber-700 mb-4">Comando 1: Sentar (SIT)</h2>
+                <p class="text-lg text-zinc-700 mb-8">
+                    O "Sentar" é o comando básico para manter a calma em situações de excitação, como antes de colocar a guia ou de receber a ração. É a base do autocontrole. Nesta seção, você aprenderá o passo a passo para ensinar seu cão a sentar usando um petisco como "ímã".
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">🐾 Passo 1: Preparação</h3>
+                        <p class="text-zinc-700">Encontre um lugar sem distrações. Tenha o petisco favorito do seu pet pronto na mão.</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">🧲 Passo 2: O Ímã</h3>
+                        <p class="text-zinc-700">Coloque o petisco perto do nariz do cão. Mova sua mão lentamente por cima da cabeça dele, em direção à cauda.</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">🗣️ Passo 3: A Palavra</h3>
+                        <p class="text-zinc-700">No exato momento em que o traseiro toca o chão, diga a palavra "SENTA!" com uma voz clara e feliz.</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">🎉 Passo 4: A Recompensa</h3>
+                        <p class="text-zinc-700">Imediatamente dê o petisco e faça um elogio ("Muito Bem!"). Repita de 5 a 8 vezes e encerre a sessão.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-ficar" class="content-section hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg border-t-4 border-amber-600">
+                <h2 class="text-3xl font-bold text-amber-700 mb-4">Comando 2: Ficar (STAY)</h2>
+                <p class="text-lg text-zinc-700 mb-8">
+                    Ensinar o "Ficar" é crucial para a segurança do seu pet. Este comando ensina o cão a esperar no lugar, mesmo quando você se afasta, prevenindo acidentes. Explore os passos abaixo para construir esse comando gradualmente, começando com o "Senta" e aumentando a distância e o tempo aos poucos.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">🐾 Passo 1: A Base</h3>
+                        <p class="text-zinc-700">Peça para seu cão SENTAR (Comando 1). Ele precisa estar calmo.</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">✋ Passo 2: O Sinal</h3>
+                        <p class="text-zinc-700">Levante a palma da mão aberta (como um sinal de "pare") na frente do cão e diga "FICA!". Mantenha a palma virada para ele.</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">👟 Passo 3: O Micro-Passo</h3>
+                        <p class="text-zinc-700">Dê apenas um passo para trás. Se ele se mover, volte, peça SENTA novamente, e repita o FICA. Não recompense se ele quebrar.</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">🏆 Passo 4: Volte e Pague</h3>
+                        <p class="text-zinc-700">Volte para a posição inicial (você deve ir até ele, não o chame). Recompense-o antes que ele se levante. Aumente gradualmente o tempo e a distância.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-vir" class="content-section hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg border-t-4 border-amber-600">
+                <h2 class="text-3xl font-bold text-amber-700 mb-4">Comando 3: Vir (AQUI)</h2>
+                <p class="text-lg text-zinc-700 mb-8">
+                    Este é um comando que pode salvar a vida do seu cão. Se ele escapar ou se soltar da guia, o "Aqui" garante seu retorno seguro. O segredo é fazer deste comando a coisa mais incrível e recompensadora que pode acontecer. Esta seção ensina como criar uma associação extremamente positiva com o "Aqui".
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">🎯 Passo 1: Comece Perto</h3>
+                        <p class="text-zinc-700">Fique ajoelhado a menos de 1 metro do seu cão, em um local fechado e sem distrações.</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">📣 Passo 2: A Festa Chegou!</h3>
+                        <p class="text-zinc-700">Diga "AQUI!" com a voz mais animada possível e bata levemente nas coxas para incentivar.</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">🎁 Passo 3: Recompensa Imediata</h3>
+                        <p class="text-zinc-700">Assim que o cão tocar em você, faça uma GRANDE festa e dê vários petiscos rapidamente. A recompensa precisa ser exagerada!</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">🙈 Passo 4: O Jogo</h3>
+                        <p class="text-zinc-700">Peça para outra pessoa segurar o cão. Esconda-se a uma distância curta e o chame. Ele precisa aprender que vir até você é um jogo divertido.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="content-deitar" class="content-section hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg border-t-4 border-amber-600">
+                <h2 class="text-3xl font-bold text-amber-700 mb-4">Comando 4: Deitar (DOWN)</h2>
+                <p class="text-lg text-zinc-700 mb-8">
+                    O comando "Deitar" coloca o cão em uma posição de submissão e relaxamento, sendo ideal para acalmá-lo rapidamente em casa ou durante visitas. Nesta seção, vamos usar o petisco para guiar o cão do "Senta" para o "Deita" de forma suave, ensinando-o a relaxar no chão.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">🐾 Passo 1: Sentar de Novo</h3>
+                        <p class="text-zinc-700">Comece calmo. Peça para seu cão SENTAR (Comando 1).</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">👇 Passo 2: O "L" Mágico</h3>
+                        <p class="text-zinc-700">Com o cão sentado, segure o petisco no nariz dele e mova-o para baixo, rente ao chão, e depois levemente para longe (um "L").</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">🗣️ Passo 3: A Etiqueta</h3>
+                        <p class="text-zinc-700">Enquanto o cão abaixa o corpo para alcançar o petisco, diga a palavra "DEITA!" com uma voz calma.</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-md border-l-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-zinc-800 mb-2">😌 Passo 4: O Relaxamento</h3>
+                        <p class="text-zinc-700">Recompense o cão imediatamente ao deitar. Tente segurar o petisco por alguns segundos antes de dar, para que ele permaneça na posição.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-passeio" class="content-section hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg border-t-4 border-amber-600">
+                <h2 class="text-3xl font-bold text-amber-700 mb-4">Bônus: O Passeio Perfeito (Guia Leve)</h2>
+                <p class="text-lg text-zinc-700 mb-8">
+                    Um passeio estressante com o cão puxando a guia é um problema comum. O objetivo deste capítulo bônus é ensiná-lo a técnica mais eficaz para ter um passeio tranquilo. A chave é ensinar ao seu cão que puxar não o leva a lugar nenhum, e andar com a guia frouxa é o que faz o passeio continuar.
+                </p>
+                <div class="bg-amber-100 p-8 rounded-lg shadow-inner border-2 border-amber-600">
+                    <h3 class="text-2xl font-semibold text-amber-800 mb-4 text-center">💡 Dica de Ouro: Seja uma Estátua! 💡</h3>
+                    <ul class="list-disc list-inside space-y-3 text-lg text-zinc-700">
+                        <li>
+                            <span class="font-semibold">Puxou, Parou:</span> No segundo em que o cão puxar e a guia esticar, **pare de andar imediatamente** e fique parado como uma estátua. Não puxe de volta, apenas pare.
+                        </li>
+                        <li>
+                            <span class="font-semibold">Afrouxou, Andou:</span> Espere pacientemente. Quando a guia afrouxar (o cão naturalmente olhará para trás ou dará um passo), **volte a andar** e elogie.
+                        </li>
+                        <li>
+                            <span class="font-semibold">Recompense a Guia Frouxa:</span> Sempre que a guia estiver frouxa (em forma de "U") enquanto vocês andam, recompense com um petisco e um "Muito bem!".
+                        </li>
+                    </ul>
+                    <p class="mt-6 text-center text-zinc-600 italic">Isso ensina ao cão que a única forma de avançar é mantendo a guia leve. Seja consistente!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-conclusao" class="content-section hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg border-t-4 border-amber-600 text-center">
+                <h2 class="text-3xl font-bold text-amber-700 mb-4">💜 Próximos Passos na Vida Única do Seu Pet</h2>
+                <p class="text-lg text-zinc-700 mb-6 max-w-3xl mx-auto">
+                    Parabéns por completar este guia! Você deu os primeiros passos em uma jornada contínua. Lembre-se: a consistência e a paciência são suas maiores ferramentas. O adestramento deve ser sempre prazeroso e fortalecer o amor incondicional que vocês compartilham.
+                </p>
+                <p class="text-lg text-zinc-700 mb-8 max-w-3xl mx-auto">
+                    A **Unique Vida Pet** está aqui para cuidar de todos os aspectos dessa jornada, garantindo a saúde, o bem-estar e o comportamento do seu melhor amigo. Continue praticando, e celebre cada pequena vitória!
+                </p>
+                <p class="text-md text-zinc-500 italic">Para dúvidas e apoio, entre em contato com nossa equipe de especialistas.</p>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="text-center py-8 mt-12 border-t border-zinc-200">
+        <p class="text-zinc-500">&copy; 2025 Unique Vida Pet. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+            const inicioNav = document.querySelector('[data-target="content-inicio"]');
+            const inicioContent = document.getElementById('content-inicio');
+
+            function activateSection(targetId) {
+                contentSections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                navButtons.forEach(btn => {
+                    btn.classList.remove('nav-active');
+                });
+
+                const targetSection = document.getElementById(targetId);
+                const activeButton = document.querySelector(`[data-target="${targetId}"]`);
+                
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+                if (activeButton) {
+                    activeButton.classList.add('nav-active');
+                }
+            }
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.getAttribute('data-target');
+                    activateSection(targetId);
+                });
+            });
+
+            activateSection('content-inicio');
+
+            const ctx = document.getElementById('regrasChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['1. Recompensa Sempre (100% Positivo)', '2. Timing (Regra dos 3 Seg.)', '3. Duração (Sessões Curtas 5-10min)'],
+                        datasets: [{
+                            label: 'Pilares do Adestramento',
+                            data: [50, 25, 25],
+                            backgroundColor: [
+                                'rgba(217, 119, 6, 0.8)',
+                                'rgba(245, 158, 11, 0.8)',
+                                'rgba(251, 191, 36, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgba(217, 119, 6, 1)',
+                                'rgba(245, 158, 11, 1)',
+                                'rgba(251, 191, 36, 1)'
+                            ],
+                            borderWidth: 1,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    font: {
+                                        family: 'Inter',
+                                        size: 12
+                                    },
+                                    boxWidth: 20,
+                                    padding: 20
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed !== null) {
+                                            label += context.parsed + '% da filosofia';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Pilares do Método Positivo',
+                                font: {
+                                    family: 'Inter',
+                                    size: 16,
+                                    weight: '600'
+                                },
+                                color: '#404040',
+                                padding: {
+                                    bottom: 20
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
